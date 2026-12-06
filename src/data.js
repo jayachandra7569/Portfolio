@@ -18,7 +18,6 @@ export const skills = [
   { group: "Frontend", items: ["React.js", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"] },
   { group: "Tools", items: ["Git", "GitHub", "VS Code", "Vite"] },
   { group: "Practices", items: ["REST API integration", "Reusable component design", "Responsive design", "Code review"] },
-  // NEW
   { group: "AI & Productivity", items: ["Prompt engineering", "AI-assisted development", "ChatGPT / Claude", "GitHub Copilot", "AI API integration (REST)"] }
 ];
 
@@ -60,4 +59,9 @@ export const education = [
   { school: "Andhra University, Visakhapatnam", degree: "B.Sc., Science & Computers", period: "", score: "Score 7.25" },
   { school: "R.K.S.R Govt. Junior College", degree: "Intermediate (12th), MPC", period: "", score: "Score 7.09" },
   { school: "R.K.S.R Govt. High School", degree: "SSC (10th)", period: "", score: "Score 6.2" }
+];
+
+export const certifications = [
+  { title: "UI With React JS Training", issuer: "Achievers IT", date: "Dec 2023 – Apr 2024" },
+  { title: "Python", issuer: "HackerRank", date: "Dec 2026" }
 ];

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Download, Github, Linkedin, Mail, Phone, Copy, Check, Moon, Sun, Menu, X, ExternalLink } from "lucide-react";
-import { profile, skills, projects, education } from "./data";
+import { ArrowUpRight, Download, Github, Linkedin, Mail, Phone, Copy, Check, Moon, Sun, Menu, X, ExternalLink, Award } from "lucide-react";
+import { profile, skills, projects, education, certifications } from "./data";
 
-const sections = [["about", "About"], ["skills", "Skills"], ["projects", "Projects"], ["education", "Education"], ["contact", "Contact"]];
+const sections = [["about", "About"], ["skills", "Skills"], ["projects", "Projects"], ["education", "Education"], ["certifications", "Certifications"], ["contact", "Contact"]];
 
 function useTheme() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "light");
@@ -71,18 +71,18 @@ function Hero() {
         <aside className="code-card" aria-label="Developer profile summary">
           <div className="code-bar"><span /><span /><span /><b>profile.js</b></div>
           <pre><code>
-<span className="c">// who I am</span>{"\n"}
-<span className="k">const</span> developer = {"{"}{"\n"}
-{"  "}name: <span className="s">"{profile.name}"</span>,{"\n"}
-{"  "}role: <span className="s">"{profile.role}"</span>,{"\n"}
-{"  "}stack: [<span className="s">"React"</span>, <span className="s">"JavaScript"</span>,{"\n"}
-{"          "}<span className="s">"HTML5"</span>, <span className="s">"CSS3"</span>],{"\n"}
-{"  "}tools: [<span className="s">"Git"</span>, <span className="s">"Vite"</span>, <span className="s">"VS Code"</span>],{"\n"}
-{"  "}ai: [<span className="s">"Prompt engineering"</span>, <span className="s">"AI APIs"</span>],{"\n"}
-{"  "}education: <span className="s">"MCA, 2026"</span>,{"\n"}
-{"  "}shipped: <span className="n">2</span>,{"\n"}
-{"  "}openToWork: <span className="k">true</span>{"\n"}
-{"}"};
+            <span className="c">// who I am</span>{"\n"}
+            <span className="k">const</span> developer = {"{"}{"\n"}
+            {"  "}name: <span className="s">"{profile.name}"</span>,{"\n"}
+            {"  "}role: <span className="s">"{profile.role}"</span>,{"\n"}
+            {"  "}stack: [<span className="s">"React"</span>, <span className="s">"JavaScript"</span>,{"\n"}
+            {"          "}<span className="s">"HTML5"</span>, <span className="s">"CSS3"</span>],{"\n"}
+            {"  "}tools: [<span className="s">"Git"</span>, <span className="s">"Vite"</span>, <span className="s">"VS Code"</span>],{"\n"}
+            {"  "}ai: [<span className="s">"Prompt engineering"</span>, <span className="s">"AI APIs"</span>],{"\n"}
+            {"  "}education: <span className="s">"MCA, 2026"</span>,{"\n"}
+            {"  "}shipped: <span className="n">2</span>,{"\n"}
+            {"  "}openToWork: <span className="k">true</span>{"\n"}
+            {"}"};
           </code></pre>
         </aside>
       </div>
@@ -191,6 +191,24 @@ function Education() {
   );
 }
 
+function Certifications() {
+  return (
+    <section id="certifications" className="section">
+      <div className="wrap">
+        <SectionHead label="Certifications" title="Training and certificates" />
+        <ul className="cert-grid">
+          {certifications.map(c => (
+            <li className="cert-card" key={c.title}>
+              <span className="cert-icon"><Award size={20} /></span>
+              <div><h3>{c.title}</h3><p>{c.issuer}</p><span className="score">{c.date}</span></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function CopyRow({ icon: Icon, label, value, href }) {
   const [done, setDone] = useState(false);
   const copy = async () => {
@@ -207,7 +225,7 @@ function CopyRow({ icon: Icon, label, value, href }) {
 
 function Contact() {
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section alt">
       <div className="wrap contact-grid">
         <div>
           <SectionHead label="Contact" title="Let's work together." />
@@ -234,7 +252,7 @@ export default function App() {
     <>
       <Header active={active} />
       <main>
-        <Hero /><About /><Skills /><Projects /><Education /><Contact />
+        <Hero /><About /><Skills /><Projects /><Education /><Certifications /><Contact />
       </main>
       <footer className="footer"><div className="wrap"><span>© {new Date().getFullYear()} {profile.name}</span><span className="mono">Built with React + Vite</span></div></footer>
     </>
