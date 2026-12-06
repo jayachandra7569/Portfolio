@@ -60,7 +60,7 @@ function Hero() {
           <p className="hero-lede">I build responsive, component-driven web apps with React. Two projects are live right now, and you can open both below.</p>
           <div className="hero-cta">
             <a className="btn primary" href="#projects">See my projects <ArrowUpRight size={16} /></a>
-            <a className="btn" href={profile.resume} target="_blank" rel="noopener noreferrer"><Download size={16} /> Resume</a>
+            <a className="btn" href={profile.resume} download="Jayachandra-Reddy-Resume.pdf"><Download size={16} /> Resume</a>
           </div>
           <ul className="socials">
             <li><a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={18} /></a></li>
@@ -232,7 +232,7 @@ function Contact() {
           <p className="contact-lede">I'm looking for a frontend developer role where I can build with React and learn from a team. Email is the fastest way to reach me.</p>
           <div className="hero-cta">
             <a className="btn primary" href={`mailto:${profile.email}`}><Mail size={16} /> Email me</a>
-            <a className="btn" href={profile.resume} target="_blank" rel="noopener noreferrer"><Download size={16} /> Download resume</a>
+            <a className="btn" href={profile.resume} download="Jayachandra-Reddy-Resume.pdf"><Download size={16} /> Download resume</a>
           </div>
         </div>
         <div className="contact-card">
